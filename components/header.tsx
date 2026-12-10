@@ -12,7 +12,7 @@ function Header() {
           <div className="text-container">
     </div>
 
-<Link href="/home" className="link">الرئسية</Link>
+<Link href="/home" className="link">الرئيسية</Link>
 <Link href="/ourSirvce" className="link">خدماتنا </Link>
 <Link href="/Contact" className="link">اتصل بنا</Link>
 <Link href="/reviews" className="link">آراء العملاء</Link>
