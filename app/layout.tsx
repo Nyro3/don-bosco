@@ -17,7 +17,6 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Don Bosco tech",
   description: "صيانة وبيع اجهزة كهربائية",
-  icons:{icon:"./img/favicon.png"},
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
