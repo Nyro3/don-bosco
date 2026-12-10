@@ -1,0 +1,230 @@
+/* ===== Contact page ===== */
+.contact {
+  --ct-bg: #0b1a33;
+  --ct-bg-deep: #030e21;
+  --ct-card: #0f2142;
+  --ct-gold: #c9a45c;
+  --ct-gold-light: #e8d09a;
+  --ct-blue: #1b4a8a;
+  --ct-text: #f2f2f4;
+  --ct-muted: #d3d8e2;
+
+  width: 100%;
+  flex: 1;
+  background: radial-gradient(circle at 50% 0%, #12274a 0%, var(--ct-bg) 70%);
+  color: var(--ct-text);
+  font-family: 'Cairo', Tahoma, Arial, sans-serif;
+  direction: rtl;
+}
+
+.contact__inner {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* ---- Hero ---- */
+.contact__hero {
+  padding: 48px 24px 24px;
+  text-align: center;
+}
+
+.contact__eyebrow {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ct-gold-light);
+}
+
+.contact__title {
+  margin: 0;
+  font-size: 36px;
+  font-weight: 900;
+  line-height: 1.3;
+  color: var(--ct-gold);
+}
+
+.contact__lead {
+  max-width: 640px;
+  margin: 16px auto 0;
+  font-size: 18px;
+  line-height: 1.9;
+  color: var(--ct-muted);
+}
+
+/* ---- Main section ---- */
+.contact__section {
+  padding: 24px 24px 56px;
+}
+
+.contact__grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 24px;
+  align-items: start;
+}
+
+/* ---- Info cards ---- */
+.contact__info {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.contact__card,
+.contact__formbox {
+  padding: 20px;
+  background-color: var(--ct-card);
+  border: 1.5px solid var(--ct-gold);
+  border-radius: 18px;
+}
+
+.contact__card-title,
+.contact__form-title {
+  margin: 0 0 12px;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--ct-gold-light);
+}
+
+.contact__list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contact__list a {
+  display: inline-block;
+  color: var(--ct-text);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.contact__list a:hover {
+  color: var(--ct-gold);
+  text-decoration: underline;
+}
+
+.contact__text {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--ct-muted);
+}
+
+/* ---- Form ---- */
+.contact__form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.contact__label {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ct-text);
+}
+
+.contact__textarea {
+  width: 100%;
+  min-height: 150px;
+  padding: 12px 14px;
+  background-color: var(--ct-bg);
+  border: 1px solid var(--ct-blue);
+  border-radius: 10px;
+  color: var(--ct-text);
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.7;
+  resize: vertical;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.contact__textarea::placeholder {
+  color: #8c97ad;
+}
+
+.contact__textarea:focus {
+  outline: none;
+  border-color: var(--ct-gold);
+  box-shadow: 0 0 0 3px rgba(201, 164, 92, 0.25);
+}
+
+.contact__btn {
+  display: block;
+  width: 100%;
+  padding: 12px 16px;
+  background-color: var(--ct-gold);
+  border: 1px solid var(--ct-gold);
+  border-radius: 8px;
+  color: var(--ct-bg);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.contact__btn:hover {
+  background-color: var(--ct-gold-light);
+  border-color: var(--ct-gold-light);
+}
+
+.contact__btn:focus-visible,
+.contact__list a:focus-visible {
+  outline: 2px solid var(--ct-gold-light);
+  outline-offset: 3px;
+}
+
+/* ---- Tablet ---- */
+@media (max-width: 992px) {
+  .contact__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contact__title {
+    font-size: 32px;
+  }
+}
+
+/* ---- Mobile ---- */
+@media (max-width: 600px) {
+  .contact__hero {
+    padding: 32px 16px 16px;
+  }
+
+  .contact__title {
+    font-size: 28px;
+  }
+
+  .contact__lead {
+    font-size: 16px;
+  }
+
+  .contact__section {
+    padding: 16px 14px 40px;
+  }
+
+  .contact__card,
+  .contact__formbox {
+    padding: 16px;
+  }
+
+  .contact__card-title,
+  .contact__form-title {
+    font-size: 20px;
+  }
+
+  .contact__text {
+    font-size: 15px;
+  }
+}

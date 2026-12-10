@@ -1,0 +1,638 @@
+/* ===== Reviews page ===== */
+.rv {
+  --rv-bg: #0b1a33;
+  --rv-card: #0f2142;
+  --rv-gold: #c9a45c;
+  --rv-gold-light: #e8d09a;
+  --rv-blue: #1b4a8a;
+  --rv-text: #f2f2f4;
+  --rv-muted: #d3d8e2;
+
+  flex: 1;
+  width: 100%;
+  background: radial-gradient(circle at 50% 0%, #12274a 0%, var(--rv-bg) 70%);
+  color: var(--rv-text);
+  font-family: 'Cairo', Tahoma, Arial, sans-serif;
+  direction: rtl;
+}
+
+/* ---- Hero ---- */
+.rv__hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 48px 24px 16px;
+  text-align: center;
+}
+
+.rv__eyebrow {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--rv-gold-light);
+}
+
+.rv__title {
+  margin: 0;
+  font-size: 36px;
+  font-weight: 900;
+  color: var(--rv-gold);
+}
+
+.rv__lead {
+  max-width: 600px;
+  margin: 14px auto 0;
+  font-size: 18px;
+  line-height: 1.9;
+  color: var(--rv-muted);
+}
+
+.rv__stats {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.rv__avg {
+  font-size: 32px;
+  font-weight: 900;
+  color: var(--rv-gold);
+  line-height: 1;
+}
+
+.rv__count {
+  font-size: 15px;
+  color: var(--rv-muted);
+}
+
+.rv__cta {
+  margin-top: 24px;
+  padding: 14px 40px;
+  background-color: var(--rv-gold);
+  border: 1px solid var(--rv-gold);
+  border-radius: 999px;
+  color: var(--rv-bg);
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.rv__cta:hover {
+  background-color: var(--rv-gold-light);
+  border-color: var(--rv-gold-light);
+  transform: translateY(-2px);
+}
+
+.rv__cta:focus-visible {
+  outline: 2px solid var(--rv-gold-light);
+  outline-offset: 4px;
+}
+
+.rv__cta--small {
+  margin-top: 8px;
+  padding: 10px 28px;
+  font-size: 16px;
+}
+
+.rv__toast {
+  width: fit-content;
+  max-width: calc(100% - 32px);
+  margin: 16px auto 0;
+  padding: 10px 20px;
+  background-color: var(--rv-card);
+  border: 1px solid var(--rv-gold);
+  border-radius: 999px;
+  color: var(--rv-gold-light);
+  font-weight: 700;
+  text-align: center;
+}
+
+/* ---- Stars ---- */
+.rv-stars {
+  display: inline-flex;
+  gap: 2px;
+  font-size: 20px;
+  line-height: 1;
+  letter-spacing: 1px;
+}
+
+.rv-stars span {
+  color: rgba(242, 242, 244, 0.22);
+}
+
+.rv-stars span.is-on {
+  color: var(--rv-gold);
+}
+
+/* ---- Grid ---- */
+.rv__section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 24px 64px;
+}
+
+.rv__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+
+.rv__error {
+  margin: 0 0 16px;
+  text-align: center;
+  color: #ff9b9b;
+  font-weight: 700;
+}
+
+.rv__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 32px 0;
+  text-align: center;
+  font-size: 18px;
+  color: var(--rv-muted);
+}
+
+/* ---- Card ---- */
+.rv-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+  background-color: var(--rv-card);
+  border: 1.5px solid var(--rv-gold);
+  border-radius: 18px;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(28px) scale(0.97);
+  transition:
+    opacity 0.6s ease var(--d, 0ms),
+    transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0ms),
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.rv-card.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* علامة اقتباس زخرفية */
+.rv-card::before {
+  content: "“";
+  position: absolute;
+  top: -8px;
+  inset-inline-end: 14px;
+  font-family: Georgia, serif;
+  font-size: 90px;
+  line-height: 1;
+  color: var(--rv-gold);
+  opacity: 0.14;
+  pointer-events: none;
+}
+
+.rv-card.is-visible:hover {
+  transform: translateY(-6px);
+  border-color: var(--rv-gold-light);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+  transition-delay: 0ms;
+}
+
+.rv-card.is-new {
+  animation: rv-glow 2.4s ease-out 1;
+}
+
+@keyframes rv-glow {
+  0%   { box-shadow: 0 0 0 0 rgba(232, 208, 154, 0.7); }
+  100% { box-shadow: 0 0 0 22px rgba(232, 208, 154, 0); }
+}
+
+.rv-card__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.rv-card__avatar {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--rv-gold), var(--rv-gold-light));
+  color: var(--rv-bg);
+  font-size: 20px;
+  font-weight: 900;
+}
+
+.rv-card__who {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.rv-card__name {
+  font-size: 17px;
+  color: var(--rv-gold-light);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rv-card__date {
+  font-size: 13px;
+  color: var(--rv-muted);
+}
+
+.rv-card__text {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.9;
+  color: var(--rv-text);
+  overflow-wrap: anywhere;
+}
+
+.rv-card__tag {
+  align-self: flex-start;
+  padding: 3px 12px;
+  border: 1px solid var(--rv-blue);
+  border-radius: 999px;
+  font-size: 13px;
+  color: var(--rv-muted);
+}
+
+/* ---- Skeleton ---- */
+.rv-skeleton {
+  height: 190px;
+  border-radius: 18px;
+  background: linear-gradient(100deg, var(--rv-card) 30%, #16305a 50%, var(--rv-card) 70%);
+  background-size: 200% 100%;
+  border: 1.5px solid rgba(201, 164, 92, 0.3);
+  animation: rv-shimmer 1.4s linear infinite;
+}
+
+@keyframes rv-shimmer {
+  to { background-position: -200% 0; }
+}
+
+/* ---- Hero entrance ---- */
+.rv__hero > * {
+  animation: rv-up 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.rv__hero > :nth-child(2) { animation-delay: 0.08s; }
+.rv__hero > :nth-child(3) { animation-delay: 0.16s; }
+.rv__hero > :nth-child(4) { animation-delay: 0.24s; }
+.rv__hero > :nth-child(5) { animation-delay: 0.32s; }
+
+@keyframes rv-up {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ===== Dialog (فورم الرأي) ===== */
+.rv-dialog {
+  width: min(520px, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  padding: 0;
+  background-color: #0f2142;
+  border: 1.5px solid #c9a45c;
+  border-radius: 18px;
+  color: #f2f2f4;
+  font-family: 'Cairo', Tahoma, Arial, sans-serif;
+  direction: rtl;
+  overflow: auto;
+}
+
+.rv-dialog::backdrop {
+  background: rgba(3, 14, 33, 0.72);
+}
+
+.rv-dialog[open] {
+  animation: rv-pop 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes rv-pop {
+  from { opacity: 0; transform: translateY(16px) scale(0.96); }
+  to   { opacity: 1; transform: none; }
+}
+
+.rv-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px;
+}
+
+.rv-form__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.rv-form__title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 900;
+  color: #c9a45c;
+}
+
+.rv-form__close {
+  width: 36px;
+  height: 36px;
+  background: transparent;
+  border: 1px solid #c9a45c;
+  border-radius: 8px;
+  color: #e8d09a;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.rv-form__close:hover {
+  background-color: #c9a45c;
+  color: #0b1a33;
+}
+
+.rv-form__label {
+  margin-top: 4px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.rv-form__input {
+  width: 100%;
+  padding: 10px 14px;
+  background-color: #0b1a33;
+  border: 1px solid #1b4a8a;
+  border-radius: 10px;
+  color: #f2f2f4;
+  font: inherit;
+  font-size: 16px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.rv-form__input::placeholder {
+  color: #8c97ad;
+}
+
+.rv-form__input:focus {
+  outline: none;
+  border-color: #c9a45c;
+  box-shadow: 0 0 0 3px rgba(201, 164, 92, 0.25);
+}
+
+textarea.rv-form__input {
+  line-height: 1.7;
+  resize: vertical;
+}
+
+select.rv-form__input option {
+  background-color: #0b1a33;
+  color: #f2f2f4;
+}
+
+.rv-form__count {
+  align-self: flex-end;
+  font-size: 13px;
+  color: #d3d8e2;
+}
+
+.rv-form__trap {
+  position: absolute;
+  inset-inline-start: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.rv-form__error {
+  margin: 0;
+  color: #ff9b9b;
+  font-weight: 700;
+}
+
+.rv-form__btn {
+  margin-top: 4px;
+  padding: 12px 16px;
+  background-color: #c9a45c;
+  border: 1px solid #c9a45c;
+  border-radius: 8px;
+  color: #0b1a33;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.rv-form__btn:hover:not(:disabled) {
+  background-color: #e8d09a;
+  border-color: #e8d09a;
+}
+
+.rv-form__btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.rv-form__btn:focus-visible,
+.rv-form__close:focus-visible {
+  outline: 2px solid #e8d09a;
+  outline-offset: 3px;
+}
+
+/* ---- اختيار النجوم ---- */
+.rv-rate {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.rv-rate__star {
+  padding: 0 2px;
+  background: transparent;
+  border: 0;
+  color: rgba(242, 242, 244, 0.25);
+  font-size: 36px;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 0.15s ease, transform 0.15s ease;
+}
+
+.rv-rate__star.is-on {
+  color: #c9a45c;
+}
+
+.rv-rate__star:hover {
+  transform: scale(1.18);
+}
+
+.rv-rate__star:focus-visible {
+  outline: 2px solid #e8d09a;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.rv-rate__text {
+  margin-inline-start: 10px;
+  min-width: 70px;
+  font-weight: 700;
+  color: #e8d09a;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 992px) {
+  .rv__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .rv__hero {
+    padding: 32px 16px 8px;
+  }
+
+  .rv__title {
+    font-size: 28px;
+  }
+
+  .rv__lead {
+    font-size: 16px;
+  }
+
+  .rv__section {
+    padding: 24px 14px 48px;
+  }
+
+  .rv__grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+}
+
+/* ---- لو المستخدم مفعّل تقليل الحركة ---- */
+@media (prefers-reduced-motion: reduce) {
+  .rv-card {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .rv-card.is-new,
+  .rv__hero > *,
+  .rv-dialog[open],
+  .rv-skeleton {
+    animation: none;
+  }
+}
+
+/* ===== شريط الآراء المتحرك (لما الآراء تكتر) ===== */
+.rv__switch {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.rv__toggle {
+  padding: 8px 22px;
+  background: transparent;
+  border: 1.5px solid var(--rv-gold);
+  border-radius: 999px;
+  color: var(--rv-gold-light);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.rv__toggle:hover {
+  background-color: var(--rv-gold);
+  color: var(--rv-bg);
+}
+
+.rv__toggle:focus-visible {
+  outline: 2px solid var(--rv-gold-light);
+  outline-offset: 3px;
+}
+
+.rv__marquee-wrap {
+  padding: 16px 0 64px;
+  overflow: hidden;
+}
+
+/* الشريط: الكروت بتدخل من طرف الشاشة وتخرج من الطرف التاني */
+.rv-marquee {
+  direction: ltr; /* عشان اتجاه الحركة ما يتأثرش بالـ RTL */
+  overflow: hidden;
+  padding: 12px 0;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 8%, #000 92%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 8%, #000 92%, transparent 100%);
+}
+
+.rv-marquee__track {
+  display: flex;
+  width: max-content;
+  animation: rv-marquee var(--dur, 60s) linear infinite;
+  will-change: transform;
+}
+
+.rv-marquee__track--reverse {
+  animation-direction: reverse;
+}
+
+@keyframes rv-marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* وقّف الحركة لما المستخدم يقف على الشريط */
+.rv-marquee:hover .rv-marquee__track,
+.rv-marquee:focus-within .rv-marquee__track {
+  animation-play-state: paused;
+}
+
+.rv-marquee__item {
+  box-sizing: border-box;
+  flex: 0 0 auto;
+  width: 364px; /* لازم يطابق ITEM_W في ReviewsBoard.tsx */
+  padding: 0 12px;
+}
+
+.rv-marquee__item .rv-card {
+  height: 100%;
+  direction: rtl; /* النص العربي يفضل من اليمين لليسار */
+}
+
+/* كارت الشريط: نفس الارتفاع تقريبًا، والرأي الطويل بيتقصّ */
+.rv-card--marquee .rv-card__text {
+  display: -webkit-box;
+  -webkit-line-clamp: 5;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.rv-card--marquee {
+  transition: box-shadow 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+@media (max-width: 600px) {
+  .rv-marquee__item {
+    width: 304px;
+  }
+}
+
+/* تقليل الحركة: مفيش شريط (الـ JS بيعرض الشبكة)، وده احتياطي */
+@media (prefers-reduced-motion: reduce) {
+  .rv-marquee__track {
+    animation: none;
+  }
+}

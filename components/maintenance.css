@@ -1,0 +1,400 @@
+/* ===== Maintenance request page ===== */
+.maint {
+  --mt-bg: #0b1a33;
+  --mt-card: #0f2142;
+  --mt-gold: #c9a45c;
+  --mt-gold-light: #e8d09a;
+  --mt-blue: #1b4a8a;
+  --mt-text: #f2f2f4;
+  --mt-muted: #d3d8e2;
+
+  flex: 1;
+  width: 100%;
+  background: radial-gradient(circle at 50% 0%, #12274a 0%, var(--mt-bg) 70%);
+  color: var(--mt-text);
+  font-family: 'Cairo', Tahoma, Arial, sans-serif;
+  direction: rtl;
+}
+
+.maint__hero {
+  padding: 48px 24px 16px;
+  text-align: center;
+}
+
+.maint__eyebrow {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--mt-gold-light);
+}
+
+.maint__title {
+  margin: 0;
+  font-size: 36px;
+  font-weight: 900;
+  color: var(--mt-gold);
+}
+
+.maint__lead {
+  max-width: 640px;
+  margin: 14px auto 0;
+  font-size: 18px;
+  line-height: 1.9;
+  color: var(--mt-muted);
+}
+
+.maint__section {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 24px 24px 56px;
+}
+
+.maint__form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.maint__box {
+  padding: 20px;
+  background-color: var(--mt-card);
+  border: 1.5px solid var(--mt-gold);
+  border-radius: 18px;
+}
+
+.maint__box-title {
+  margin: 0 0 16px;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--mt-gold-light);
+}
+
+.maint__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.maint__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.maint__field--full {
+  grid-column: 1 / -1;
+}
+
+.maint__field > label,
+.maint__field > legend {
+  padding: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.maint__input {
+  width: 100%;
+  padding: 10px 14px;
+  background-color: var(--mt-bg);
+  border: 1px solid var(--mt-blue);
+  border-radius: 10px;
+  color: var(--mt-text);
+  font: inherit;
+  font-size: 16px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.maint__input::placeholder {
+  color: #8c97ad;
+}
+
+.maint__input:focus {
+  outline: none;
+  border-color: var(--mt-gold);
+  box-shadow: 0 0 0 3px rgba(201, 164, 92, 0.25);
+}
+
+textarea.maint__input {
+  line-height: 1.7;
+  resize: vertical;
+}
+
+select.maint__input option {
+  background-color: var(--mt-bg);
+  color: var(--mt-text);
+}
+
+input[type="date"].maint__input {
+  color-scheme: dark;
+}
+
+/* ---- الاختيارات (الضمان) ---- */
+.maint__choices {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.maint__choices legend {
+  width: 100%;
+  margin-bottom: 6px;
+}
+
+.maint__choice {
+  flex: 1 1 120px;
+  padding: 10px;
+  border: 1.5px solid var(--mt-blue);
+  border-radius: 10px;
+  text-align: center;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.maint__choice input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.maint__choice.is-active {
+  background-color: var(--mt-gold);
+  border-color: var(--mt-gold);
+  color: var(--mt-bg);
+}
+
+.maint__choice:has(input:focus-visible) {
+  outline: 2px solid var(--mt-gold-light);
+  outline-offset: 3px;
+}
+
+.maint__check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.maint__check input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--mt-gold);
+}
+
+/* ---- زرار + رسايل ---- */
+.maint__btn {
+  display: block;
+  width: 100%;
+  padding: 14px 16px;
+  background-color: var(--mt-gold);
+  border: 1px solid var(--mt-gold);
+  border-radius: 8px;
+  color: var(--mt-bg);
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.maint__btn:hover:not(:disabled) {
+  background-color: var(--mt-gold-light);
+  border-color: var(--mt-gold-light);
+}
+
+.maint__btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.maint__btn:focus-visible {
+  outline: 2px solid var(--mt-gold-light);
+  outline-offset: 3px;
+}
+
+.maint__error {
+  margin: 0;
+  color: #ff9b9b;
+  font-weight: 700;
+}
+
+.maint__text {
+  margin: 0 0 16px;
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--mt-muted);
+}
+
+/* ---- نجاح ---- */
+.maint__success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 24px;
+  text-align: center;
+}
+
+.maint__success-icon {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  margin: 0 0 12px;
+  border: 2px solid var(--mt-gold);
+  border-radius: 50%;
+  color: var(--mt-gold);
+  font-size: 36px;
+}
+
+.maint__success-title {
+  margin: 0 0 8px;
+  font-size: 26px;
+  font-weight: 900;
+  color: var(--mt-gold-light);
+}
+
+/* ---- Tablet / Mobile ---- */
+@media (max-width: 600px) {
+  .maint__hero {
+    padding: 32px 16px 8px;
+  }
+
+  .maint__title {
+    font-size: 28px;
+  }
+
+  .maint__lead {
+    font-size: 16px;
+  }
+
+  .maint__section {
+    padding: 16px 14px 40px;
+  }
+
+  .maint__box {
+    padding: 16px;
+  }
+
+  .maint__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===== إضافات: رفع صورة + الشروط والأحكام ===== */
+.maint__hint {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--mt-muted);
+}
+
+.maint__file {
+  padding: 8px 10px;
+  cursor: pointer;
+}
+
+.maint__file::file-selector-button {
+  margin-inline-end: 12px;
+  padding: 6px 14px;
+  background-color: var(--mt-gold);
+  border: 0;
+  border-radius: 8px;
+  color: var(--mt-bg);
+  font-family: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.maint__preview {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.maint__preview img {
+  max-width: 220px;
+  max-height: 160px;
+  object-fit: cover;
+  border: 1.5px solid var(--mt-gold);
+  border-radius: 12px;
+}
+
+.maint__link {
+  padding: 0;
+  background: transparent;
+  border: 0;
+  color: var(--mt-gold-light);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.maint__link:hover {
+  color: var(--mt-gold);
+}
+
+.maint__link:focus-visible {
+  outline: 2px solid var(--mt-gold-light);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.maint__terms {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.maint__terms input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--mt-gold);
+}
+
+.maint__terms label {
+  cursor: pointer;
+}
+
+select.maint__input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ===== العنوان: صف من 3 خانات (عمارة / دور / شقة) ===== */
+.maint__row3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+/* ===== الشروط والأحكام (ظاهرة في الصفحة) ===== */
+.maint__terms-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0 0 16px;
+  padding: 14px 32px 14px 16px;
+  background-color: var(--mt-bg);
+  border: 1px solid var(--mt-blue);
+  border-radius: 12px;
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--mt-muted);
+}
+
+.maint__terms-list strong {
+  color: var(--mt-gold-light);
+}

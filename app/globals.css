@@ -14,8 +14,8 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #091627;
+    --foreground: #091627;
   }
 }
 
@@ -23,4 +23,40 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+.hero {
+  background-color: #0b1a33;
+  padding: 48px 24px;
+  text-align: center;
+  font-family: 'Cairo', Tahoma, Arial, sans-serif;
+  direction: rtl;
+}
+
+.hero__title {
+  margin: 0;
+  font-size: 36px;
+  font-weight: 900;
+  color: #c9a45c;
+}
+
+.hero__subtitle {
+  margin: 12px 0 0;
+  font-size: 28px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.hero__text {
+  max-width: 640px;
+  margin: 24px auto 0;
+  font-size: 18px;
+  line-height: 1.9;
+  color: #d3d8e2;
+}
+
+@media (max-width: 600px) {
+  .hero { padding: 32px 16px; }
+  .hero__title { font-size: 28px; }
+  .hero__subtitle { font-size: 22px; }
+  .hero__text { font-size: 16px; }
 }
