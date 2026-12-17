@@ -15,8 +15,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Don Bosco tech",
-  description: "صيانة وبيع اجهزة كهربائية",
+  title: "MITRA",
+  description: "MITRA | صيانة وبيع الأجهزة المنزلية وقطع الغيار",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

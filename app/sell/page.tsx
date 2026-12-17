@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Header from "../../components/header";
-import SellForm from "../../components/SellForm";
+import SellForm from "../../components/SellFormV2";
 import CtaFooter from "../../components/CtaFooter";
 
 export const metadata: Metadata = {
-  title: "بيع جهازك | DON BOSCO TECH",
+  title: "بيع جهازك | MITRA",
   description: "عندك جهاز مستعمل؟ ابعتلنا بياناته وصوره وهنتواصل معاك بعرض سعر.",
 };
 

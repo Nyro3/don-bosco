@@ -111,6 +111,7 @@ export default function SellForm() {
     if (f.area.trim().length < 2) return setError("اكتب المدينة أو المنطقة");
     if (!f.device) return setError("اختار نوع الجهاز");
     if (deviceType.length < 2) return setError("اكتب نوع الجهاز");
+    if (!f.brand) return setError("اختار الماركة");
     if (f.brand === BRAND_OTHER && brand.length < 2) return setError("اكتب اسم الماركة");
     if (!f.condition) return setError("اختار حالة الجهاز");
     if (price !== null && (!Number.isFinite(price) || price < 0)) {
@@ -251,9 +252,9 @@ export default function SellForm() {
               </div>
             ) : (
               <div className="maint__field">
-                <label htmlFor="s-brand">الماركة </label>
+                <label htmlFor="s-brand">الماركة</label>
                 <select id="s-brand" className="maint__input" dir="ltr" value={f.brand}
-                        onChange={(e) => set("brand", e.target.value)}>
+                        onChange={(e) => set("brand", e.target.value)} required>
                   <option value="">اختار...</option>
                   {BRANDS.map((b) => (
                     <option key={b} value={b}>{b}</option>
@@ -265,9 +266,9 @@ export default function SellForm() {
 
             {f.device === DEVICE_OTHER && (
               <div className="maint__field">
-                <label htmlFor="s-brand2">الماركة (اختياري)</label>
+                <label htmlFor="s-brand2">الماركة</label>
                 <select id="s-brand2" className="maint__input" dir="ltr" value={f.brand}
-                        onChange={(e) => set("brand", e.target.value)}>
+                        onChange={(e) => set("brand", e.target.value)} required>
                   <option value="">اختار...</option>
                   {BRANDS.map((b) => (
                     <option key={b} value={b}>{b}</option>

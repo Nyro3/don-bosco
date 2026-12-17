@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Header from "../../components/header";
-import MaintenanceForm from "../../components/MaintenanceForm";
+import MaintenanceForm from "../../components/MaintenanceFormV2";
 import CtaFooter from "../../components/CtaFooter";
 
 export const metadata: Metadata = {
-  title: "طلب صيانة | DON BOSCO TECH",
+  title: "طلب صيانة | MITRA",
   description: "اطلب صيانة لجهازك واختار الموعد المناسب ليك.",
 };
 

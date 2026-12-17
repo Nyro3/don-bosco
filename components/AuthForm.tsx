@@ -78,10 +78,19 @@ export default function AuthForm({ mode }: { mode: Mode }) {
       justAuthed.current = true;
       isNewAccount.current = true;
       setSending(true);
+
+      // رابط التأكيد اللي في الإيميل بيفتح صفحة الترحيب (بالأنيميشن) بعد تأكيد الحساب
+      const welcomeUrl =
+        `${window.location.origin}/welcome?new=1` +
+        (next ? `&next=${encodeURIComponent(next)}` : "");
+
       const { data, error: err } = await supabase.auth.signUp({
         email: mail,
         password,
-        options: { data: { full_name: name.trim(), phone: cleanPhone } },
+        options: {
+          data: { full_name: name.trim(), phone: cleanPhone },
+          emailRedirectTo: welcomeUrl,
+        },
       });
       setSending(false);
 
@@ -94,7 +103,7 @@ export default function AuthForm({ mode }: { mode: Mode }) {
         // تأكيد الإيميل مفعّل في Supabase
         justAuthed.current = false;
         isNewAccount.current = false;
-        setInfo("تم إنشاء الحساب. بعتنالك رسالة على إيميلك، اضغط على رابط التأكيد وبعدين سجّل دخول.");
+        setInfo("تم إنشاء الحساب. بعتنالك رسالة على إيميلك، اضغط على زرار التأكيد وهتفتحلك صفحة الترحيب على طول.");
       }
       return; // لو فيه جلسة، الـ effect فوق هيوجّهه لصفحة الترحيب
     }
@@ -114,7 +123,7 @@ export default function AuthForm({ mode }: { mode: Mode }) {
   return (
     <main className="auth" dir="rtl">
       <div className="auth__wrap">
-        <img src={logo.src} alt="DON BOSCO TECH" className="auth__logo" />
+        <img src={logo.src} alt="MITRA" className="auth__logo" />
 
         <form className="auth__box" onSubmit={submit}>
           <h1 className="auth__title">{isSignup ? "إنشاء حساب" : "تسجيل الدخول"}</h1>

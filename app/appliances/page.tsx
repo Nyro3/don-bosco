@@ -5,7 +5,7 @@ import ProductsSection from "../../components/ProductsSection";
 import CtaFooter from "../../components/CtaFooter";
 
 export const metadata: Metadata = {
-  title: "الأجهزة الكهربائية | DON BOSCO TECH",
+  title: "الأجهزة الكهربائية | MITRA",
 };
 
 export default function AppliancesPage() {

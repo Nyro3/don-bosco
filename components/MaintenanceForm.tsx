@@ -83,6 +83,7 @@ export default function MaintenanceForm() {
     if (f.street.trim().length < 2) return setError("اكتب اسم الشارع");
     if (!f.building.trim()) return setError("اكتب رقم العمارة");
     if (!f.device) return setError("اختار نوع الجهاز");
+    if (!f.brand) return setError("اختار الماركة");
     if (f.brand === BRAND_OTHER && brand.length < 2) return setError("اكتب اسم الماركة");
     if (f.problem.trim().length < 5) return setError("اوصف المشكلة (5 حروف على الأقل)");
     if (!f.date) return setError("اختار تاريخ الزيارة");
@@ -93,6 +94,7 @@ export default function MaintenanceForm() {
         return setError("المعاد البديل لازم يكون مختلف عن المعاد الأول");
       }
     }
+    if (!file) return setError("ارفع صورة للجهاز");
     if (!f.terms) return setError("لازم توافق على الشروط والأحكام الأول");
 
     // نجمّع خانات العنوان في عنوان واحد
@@ -110,7 +112,7 @@ export default function MaintenanceForm() {
 
     setSending(true);
 
-    // صورة الجهاز (اختياري)
+    // صورة الجهاز (إجباري)
     let imagePath: string | null = null;
     if (file) {
       try {
@@ -271,9 +273,9 @@ export default function MaintenanceForm() {
             </div>
 
             <div className="maint__field">
-              <label htmlFor="m-brand">الماركة (اختياري)</label>
+              <label htmlFor="m-brand">الماركة</label>
               <select id="m-brand" className="maint__input" dir="ltr" value={f.brand}
-                      onChange={(e) => set("brand", e.target.value)}>
+                      onChange={(e) => set("brand", e.target.value)} required>
                 <option value="">اختار...</option>
                 {BRANDS.map((b) => (
                   <option key={b} value={b}>{b}</option>
@@ -298,10 +300,10 @@ export default function MaintenanceForm() {
             </div>
 
             <div className="maint__field maint__field--full">
-              <label htmlFor="m-image">صورة للجهاز (اختياري)</label>
+              <label htmlFor="m-image">صورة للجهاز</label>
               <input key={fileKey} id="m-image" type="file" accept="image/*"
                      className="maint__input maint__file"
-                     onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
+                     onChange={(e) => setFile(e.target.files?.[0] ?? null)} required />
               <span className="maint__hint">
                 صورة واضحة للجهاز أو للعطل بتساعدنا نجهّز القطع المناسبة قبل الزيارة.
               </span>

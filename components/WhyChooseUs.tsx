@@ -63,7 +63,7 @@ export default function WhyChooseUs() {
   return (
     <section className="why">
       <h2 className="why__title">
-        ليه تختار <span className="why__brand">DON BOSCO TECH</span>؟
+        ليه تختار <span className="why__brand">MITRA</span>؟
       </h2>
 
       <ul className="why__list">

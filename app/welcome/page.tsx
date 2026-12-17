@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import WelcomeScreen from "../../components/WelcomeScreen";
 
 export const metadata: Metadata = {
-  title: "أهلاً بيك | DON BOSCO TECH",
+  title: "أهلاً بيك | MITRA",
   robots: { index: false, follow: false },
 };
 

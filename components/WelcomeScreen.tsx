@@ -192,7 +192,7 @@ export default function WelcomeScreen() {
             تخطي
           </button>
 
-          <img src={logo.src} alt="DON BOSCO TECH" className="wl__logo" />
+          <img src={logo.src} alt="MITRA" className="wl__logo" />
 
           <section className="wl__content" aria-live="polite">
             <svg

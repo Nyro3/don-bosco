@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import AuthForm from "../../components/AuthForm";
 
 export const metadata: Metadata = {
-  title: "تسجيل الدخول | DON BOSCO TECH",
+  title: "تسجيل الدخول | MITRA",
 };
 
 export default function LoginPage() {

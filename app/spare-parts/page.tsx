@@ -5,7 +5,7 @@ import ProductsSection from "../../components/ProductsSection";
 import CtaFooter from "../../components/CtaFooter";
 
 export const metadata: Metadata = {
-  title: "الإكسسوارات وقطع الغيار | DON BOSCO TECH",
+  title: "الإكسسوارات وقطع الغيار | MITRA",
 };
 
 export default function SparePartsPage() {
