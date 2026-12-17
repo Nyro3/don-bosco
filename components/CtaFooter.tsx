@@ -10,8 +10,8 @@ const intl = (phone: string) => `+2${phone}`;
 
 const LINKS = [
   
-  { label: "facebook", href: "https://www.facebook.com/share/14tU9N3fTrE/?mibextid=wwXIfrk" },
-  { label: "instagram", href: "https://www.instagram.com/alsalamdoors/" },
+  { label: "facebook", href: "https://www.facebook.com/share/1ENwzbworU/?mibextid=wwXIfr" },
+  { label: "instagram", href: "https://www.instagram.com/mitratech.eg?avpt=MTNsc3ZndDFuNXpqdQ%3D%3D&utm_source=qr" },
   
 ];
 
