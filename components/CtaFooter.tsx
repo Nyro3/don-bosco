@@ -1,6 +1,6 @@
 import "./CtaFooter.css";
 
-const PHONES = ["010340364599"];
+const PHONES = ["01034036459"];
 
 // 📍 رابط المعرض من خرائط جوجل
 const MAP_URL = "https://maps.app.goo.gl/p8F8S7ZV5kVrrDNR6?g_st=ic";
